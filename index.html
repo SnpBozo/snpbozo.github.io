@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أحمد عصام — Video Editor</title>
+<meta name="description" content="أحمد عصام — مونتير وموشن ديزاينر. +8 سنين، +2,000 فيديو لأكتر من 30 براند في عُمان والإمارات والسعودية ومصر.">
+<meta property="og:title" content="Ahmed Esam — Video Editor & Motion Designer">
+<meta property="og:description" content="Ads, reels and brand films for 30+ brands across the GCC and Egypt.">
+<meta property="og:image" content="assets/showreel-poster.jpg">
+<meta name="theme-color" content="#0A0A0D">
+<link rel="icon" href="assets/logo-256.png">
+<link rel="preload" as="image" href="assets/ahmed.webp">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fatimah-900.woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo" data-cur><img src="assets/bozo.png" alt="Bozo" class="logo-img"><span class="logo-txt"><b data-en="Ahmed Esam">أحمد عصام</b><small>VIDEO EDITOR</small></span></a>
+  <nav class="nav-links">
+    <a href="#work" data-en="Work">الأعمال</a>
+    <a href="#reel" data-en="Showreel">الشوريل</a>
+    <a href="#about" data-en="About">عنّي</a>
+    <a href="#clients" data-en="Clients">العملاء</a>
+  </nav>
+  <div class="nav-side">
+    <div class="lang" role="group" aria-label="Language"><button data-lang="ar" class="on">ع</button><button data-lang="en">EN</button></div>
+    <a class="pill light" href="#contact"><span data-en="Let's talk">تواصل معي</span><svg viewBox="0 0 24 24" class="arr"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-head">
+      <span class="sig" aria-hidden="true">Ahmed</span>
+      <p class="role"><span>Video Editor</span><span class="o">&amp; Motion Designer.</span></p>
+      <h1>Portfolio<i>.</i></h1>
+      <div class="btns">
+        <a class="pill light" href="#work"><span data-en="View my work">تصفّح أعمالي</span><svg viewBox="0 0 24 24" class="arr"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+        <button class="pill dark" data-play-reel><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span data-en="Watch showreel">شاهد الشوريل</span></button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec"><b></b>REC <em id="recTc">00:00:00:00</em></span><span class="vf-info">4K · 25 FPS · 9:16</span></div>
+      <div class="halo"></div>
+      <div class="orbit" id="orbit" data-cur="drag"></div>
+      <img class="me" src="assets/ahmed.webp" alt="Ahmed Esam" fetchpriority="high">
+
+      <aside class="float f-right">
+        <div class="avs" id="avs"></div>
+        <p class="f-lead" data-en="An editor who turns raw footage into ads that stop the scroll and sell.">مونتير بيحوّل اللقطات الخام لإعلانات بتوقّف السكرول وتبيع</p>
+        <p class="f-meta"><span class="live"></span><span data-en="Cairo, Egypt · Available for new projects">القاهرة، مصر · متاح لمشاريع جديدة</span></p>
+      </aside>
+      <aside class="float f-left">
+        <span class="f-ico"><svg viewBox="0 0 24 24"><path d="M5 9v6M9 6v12M13 3v18M17 7v10M21 10v4"/></svg></span>
+        <p class="f-title" data-en="From raw footage<br>to the finished ad">من الخام<br>للإعلان الكامل</p>
+        <p class="f-sub" data-en="Editing, motion,<br>sound design">مونتاج، موشن،<br>ساوند ديزاين</p>
+      </aside>
+
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">VIDEO EDITOR • MOTION DESIGNER • SOUND •</textPath></text></svg>
+        <span>✦</span>
+      </div>
+      <p class="hint h-left"><b data-en="Drag the ring">اسحب الحلقة</b><span data-en="and spin the work around the photo">ولفّ الأعمال حوالين الصورة</span></p>
+      <p class="hint h-right"><b data-en="Clearer story">قصة أوضح</b><span data-en="stronger ad">إعلان أقوى</span></p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="mq" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+
+  <!-- PHILOSOPHY -->
+  <section class="wrap phil" id="philosophy">
+    <p class="kick" data-en="How I work">فلسفتي</p>
+    <h2 class="big">
+      <span data-en="Edits that <b>stop</b> the scroll">مونتاج <b>يوقّف</b> السكرول</span>
+      <span data-en="Stories people <b>watch</b> to the end">قصة <b>تتشاف</b> للآخر</span>
+      <span data-en="Ads that <b>sell</b>">إعـــلان <b>يبيع</b></span>
+    </h2>
+    <p class="lead" data-en="I edit ads, reels and brand films. For me editing is not just cutting clips: it is finding the story, setting the rhythm, and building every detail of picture and sound so the viewer stays to the last second and remembers the brand.">بمنتج إعلانات وريلز وأفلام للبراندات. المونتاج عندي مش مجرد قص لقطات: هو إني ألاقي القصة، وأظبط الإيقاع، وأبني كل تفصيلة في الصورة والصوت عشان المشاهد يكمل لآخر ثانية ويفتكر البراند.</p>
+    <ul class="tools">
+      <li><b>Pr</b><span>Premiere Pro</span></li>
+      <li><b>Ae</b><span>After Effects</span></li>
+      <li><b>9:16</b><span data-en="Reels &amp; shorts">ريلز وشورتس</span></li>
+      <li><b>16:9</b><span data-en="Films &amp; TVC">أفلام وإعلانات</span></li>
+    </ul>
+  </section>
+
+  <!-- STATS -->
+  <section class="wrap">
+    <p class="kick center" data-en="Numbers that tell the story">أرقام بتحكي عن الشغل</p>
+    <dl class="stats" id="stats"></dl>
+  </section>
+
+  <!-- ABOUT (bento) -->
+  <section class="wrap bento" id="about">
+    <article class="card about">
+      <span class="tag">ABOUT</span>
+      <h3 data-en="About me">عنّي</h3>
+      <p data-en="Eight years editing branded content across the MENA region: travel series in Oman, product launches in Riyadh, real-estate films in Dubai and Abu Dhabi.">تمن سنين بمنتج محتوى للبراندات في المنطقة: سلاسل سفر في عُمان، إطلاق منتجات في الرياض، وأفلام عقارية في دبي وأبوظبي.</p>
+      <p data-en="I care about the first three seconds, the rhythm of the cut, and how the brand feels at the end.">بهتم بأول تلات ثواني، وبإيقاع القطع، وبالإحساس اللي البراند بيسيبه في الآخر.</p>
+      <span class="sign">— Ahmed</span>
+    </article>
+    <article class="card cream cta">
+      <span class="tag">WHATSAPP</span>
+      <h3 data-en="Got a project or a brand?">عندك مشروع أو براند؟</h3>
+      <p data-en="Send me the idea and I'll reply with how we can make it.">ابعتلي الفكرة وهرد عليك بطريقة تنفيذها</p>
+      <a class="pill dark" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="arr"><path d="M7 17 17 7M9 7h8v8"/></svg><span data-en="Message me">راسلني</span></a>
+    </article>
+    <article class="card mini">
+      <span class="tag">BASED IN</span>
+      <h3 data-en="Cairo, Egypt">القاهرة، مصر</h3>
+      <p class="chips"><span data-en="Arabic">عربي</span><span>English</span></p>
+    </article>
+    <article class="card mini num">
+      <b>8<i>+</i></b>
+      <span data-en="Years of experience">سنين خبرة</span>
+    </article>
+    <article class="card skills">
+      <h3 data-en="What I do">الخدمات</h3>
+      <p class="chips big">
+        <span data-en="Ad editing">مونتاج إعلانات</span><span data-en="Reels">ريلز</span><span data-en="Motion graphics">موشن جرافيك</span>
+        <span data-en="Animated captions">كابشن متحرك</span><span data-en="Sound design">ساوند ديزاين</span><span data-en="Colour">تلوين</span>
+        <span data-en="Podcasts">بودكاست</span><span data-en="Documentaries">وثائقي</span><span data-en="Event recaps">تغطية إيفنتات</span>
+      </p>
+    </article>
+    <article class="card exp">
+      <h3 data-en="Experience">الخبرة</h3>
+      <ol>
+        <li><span class="yr">2025 — 26</span><b data-en="Video Editor &amp; Content Creator">مونتير وصانع محتوى</b><i>DHM Oman</i></li>
+        <li><span class="yr">2025 — 26</span><b data-en="Editing &amp; Motion Graphics">مونتاج وموشن جرافيك</b><i>My Space</i></li>
+        <li><span class="yr">2025</span><b data-en="Video Editor">مونتير</b><i>Asaar Real Estate · KSA</i></li>
+        <li><span class="yr">2024 — 25</span><b data-en="Automotive videos">فيديوهات سيارات</b><i>Chinese Cars Me</i></li>
+        <li><span class="yr">2020 — 23</span><b data-en="Gaming edits">مونتاج جيمنج</b><i>PUBG Mobile MENA</i></li>
+      </ol>
+    </article>
+  </section>
+
+  <!-- SHOWREEL -->
+  <section class="wrap" id="reel">
+    <button class="reel" data-play-reel data-cur="play" aria-label="Play showreel">
+      <img src="assets/reel-poster.webp" alt="" loading="lazy">
+      <span class="reel-title">SHOW<br>REEL</span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="reel-meta"><span data-en="Watch the showreel">شاهد الشوريل</span><i id="reelLen"></i></span>
+    </button>
+  </section>
+
+  <!-- WORK -->
+  <section class="wrap" id="work">
+    <div class="sec-head">
+      <p class="kick">SELECTED WORK</p>
+      <h2 data-en="Work">الأعمـــال</h2>
+      <p class="sub" id="workSub"></p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <p class="tab-line" id="tabLine"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="wrap" id="clients">
+    <div class="sec-head">
+      <p class="kick">CLIENTS</p>
+      <h2 data-en="Brands I worked with">براندات اشتغلت معاها</h2>
+    </div>
+    <div class="logos" id="logos"></div>
+    <ul class="brands" id="brands"></ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="wrap contact" id="contact">
+    <p class="kick">CONTACT</p>
+    <h2 class="huge" data-en="Let's work <b>together</b>">خلّينا نشتغل <b>ســـوا</b></h2>
+    <div class="rows">
+      <a class="row" data-wa target="_blank" rel="noopener"><span class="r-k">WhatsApp</span><span class="r-v" id="waNum" dir="ltr"></span><span class="pill light sm" data-en="Message">راسلني</span></a>
+      <a class="row" id="ig" target="_blank" rel="noopener"><span class="r-k">Instagram</span><span class="r-v" id="igName" dir="ltr"></span><span class="pill dark sm" data-en="Open">افتح</span></a>
+      <a class="row" id="drive" target="_blank" rel="noopener"><span class="r-k" data-en="Full portfolio">البورتفوليو الكامل</span><span class="r-v" dir="ltr">Google Drive</span><span class="pill dark sm" data-en="Open">افتح</span></a>
+    </div>
+    <footer><span>© <span id="yr"></span> Ahmed Esam</span><span>Video Editor · Motion Designer</span></footer>
+  </section>
+</main>
+
+<a class="fab" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/></svg></a>
+
+<div class="tl" id="tl" aria-hidden="true"><span class="tc" id="tc">00:00:00:00</span><div class="tl-track" id="tlTrack"><span class="tl-head" id="tlHead"></span></div></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="curTxt"></span></div>
+
+<div class="modal" id="modal" hidden>
+  <button class="modal-x" id="modalX" aria-label="Close">×</button>
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script src="data.js?v=3"></script>
+<script src="script.js?v=2" defer></script>
+<script src="fx.js?v=3" defer></script>
+</body>
+</html>
