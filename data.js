@@ -52,6 +52,7 @@ const COLLECTIONS = [
   { id: 'commercial', title: 'Commercials', italic: '& Brands',
     line: 'Cars, products, fashion and tech — ads that sell without shouting.',
     items: [
+      { title: 'OPPO', client: 'Tech · Product film', format: L, video: 'imGBGo7_oN4' },
       { title: 'Ritello', client: 'Product reel', format: S, thumb: 'thumbs/24.jpg', video: 'HkwPaq_V7bY' },
       { title: 'Moon Tissues', client: 'FMCG · KSA', format: S, thumb: 'thumbs/41.jpg', video: 'gQKJ_R0FOdw' },
       { title: 'Stone Lift · District 5', client: 'Elevators · Egypt', format: L, thumb: 'thumbs/sld5.webp', video: 'ruofOCTkRbg' },
@@ -67,6 +68,7 @@ const COLLECTIONS = [
   { id: 'cars', title: 'Cars', italic: '& Automotive',
     line: 'Launch films, walkarounds and showroom days — every car shot like a hero.',
     items: [
+      { title: 'BYD', client: 'Automotive · Launch film', format: L, video: 'ANMwMtWz4bM' },
       { title: 'Nissan Patrol Platinum', client: 'Automotive', format: S, thumb: 'thumbs/nissan.webp', video: 'dIm8dfnHM9M' },
       { title: 'EXEED TXL', client: 'Automotive', format: S, thumb: 'thumbs/exeed.webp', video: 'at3vdf-h7Qc' },
       { title: 'MG7', client: 'Automotive', format: S, video: '5VT34sTPeJY' },
@@ -79,6 +81,7 @@ const COLLECTIONS = [
   { id: 'real-estate', title: 'Real Estate', italic: '& Retail',
     line: 'Launches, tours and malls across Oman, UAE and KSA — from drone to handover.',
     items: [
+      { title: 'Live Oman', client: 'Golden Residency · Oman', format: S, video: 'l7qRxS6XjAo' },
       { title: 'Alvia Muscat', client: 'Real estate · Oman', format: S, thumb: 'thumbs/57.jpg', video: 'n_5LzdmbpC8' },
       { title: 'Bazaar Sohar', client: 'Retail · Oman', format: S, video: 'htQmM-PbMKM' },
       { title: 'Al Itqan', client: 'Real estate', format: L, thumb: 'thumbs/53.jpg', video: 'kykpGh08Lrw' },
@@ -136,12 +139,20 @@ const COLLECTIONS = [
       { title: 'VIP visit', client: 'Event', format: L, video: 'IYMwPVIz4E4' },
       { title: 'Ramadan Iftar', client: 'Event', format: S, thumb: 'thumbs/64.jpg', video: 'kFHbiAoo5Zw' },
     ] },
+  { id: 'creators', title: 'YouTubers', italic: '& Creators',
+    line: 'Edits for YouTubers and content creators — hooks, pace and retention.',
+    items: [
+      { title: 'YouTuber edit', client: 'YouTube · Long-form', format: L, video: '88BAM3PZLvY' },
+      { title: '3LILIO', client: 'YouTuber · Gaming', format: S, video: 'TvpOkXaE2pg' },
+      { title: 'Creator reel', client: 'Talking head', format: S, video: '8tOKJVS7T2M' },
+    ] },
   { id: 'stories', title: 'Podcasts', italic: '& Docs',
     line: 'Documentaries and podcast reels — structure that holds attention.',
     items: [
+      { title: 'Trends Conference', client: 'Documentary · UAE', format: S, video: 'HFleUDh4e1c' },
+      { title: 'The Emirati Genome', client: 'Documentary · UAE', format: S, video: '8Fqxfac-LEU' },
       { title: 'China', client: 'Documentary · UAE', format: S, video: 'WZQWc5GgQnY' },
       { title: 'Where to spend your holiday', client: 'Documentary · UAE', format: S, video: 'eA9Vl7YE_3U' },
-      { title: 'Unknown villages', client: 'Documentary · UAE', format: S, video: '7C6_Tczd1Ec' },
       { title: 'Emirati commentary', client: 'Talking head · UAE', format: S, video: 'gVSQ_5PjMPw' },
       { title: 'Podcast reel', client: 'Podcast clip', format: S, video: 'NVGoh_vysro' },
       { title: 'Podcast reel', client: 'Podcast clip', format: S, video: 'n2lZjKN-8Ek' },
@@ -149,10 +160,10 @@ const COLLECTIONS = [
   { id: 'social', title: 'Social', italic: '& Motion',
     line: 'Motion graphics and social pieces that stop the scroll.',
     items: [
+      { title: 'CarPlex', client: 'Motion graphics · Find your spot', format: S, video: '60zPzbE9ILU' },
+      { title: 'CarPlex', client: 'Motion graphics · Ad', format: S, video: 'TtDj-Qf9-gU' },
       { title: 'Drone 360', client: 'Riviera Salalah · Motion', format: S, thumb: 'thumbs/44.jpg', video: 'LQGrrJZfa2c' },
       { title: 'Khatti', client: 'Motion graphics', format: S, thumb: 'thumbs/78.jpg', video: 'OBFdMDGlFf4' },
-      { title: 'Car showcase', client: 'Motion graphics', format: S, video: '_NSQl4e7jvY' },
-      { title: 'Gaming promo', client: 'Motion graphics', format: S, video: 'TvpOkXaE2pg' },
     ] },
 ];
 

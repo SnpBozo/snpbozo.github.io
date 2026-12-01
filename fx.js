@@ -1,4 +1,4 @@
-// Interactivity for the portfolio: cursor follower, hero parallax, tilt + glare, magnetic buttons, marquee, editor timeline, viewfinder timecode.
+// Interactivity for the portfolio: cursor follower, hero parallax, tilt + glare, marquee, editor timeline, viewfinder timecode.
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -46,14 +46,16 @@
   new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   new ResizeObserver(later).observe(document.body);
   remeasure();
-  // scrub: hold the timeline and slide along it; the page follows like a playhead
+  // scrub: hold the timeline and slide; the page moves by how far you slide, from where it already is
   let scrub = null;
-  const seek = x => { const r = track.getBoundingClientRect(), k = Math.min(1, Math.max(0, (x - r.left) / r.width)); scrollTo({ top: k * maxS, behavior: 'auto' }); };
-  track.addEventListener('pointerdown', e => { scrub = { x: e.clientX, moved: false }; track.setPointerCapture(e.pointerId); tl.classList.add('scrubbing'); });
-  track.addEventListener('pointermove', e => { if (!scrub) return; if (Math.abs(e.clientX - scrub.x) > 4) scrub.moved = true; if (scrub.moved) seek(e.clientX); });
-  const endScrub = e => { if (!scrub) return; if (scrub.moved) e.preventDefault(); const m = scrub.moved; scrub = null; tl.classList.remove('scrubbing'); if (m) track.dataset.dragged = '1'; };
+  track.addEventListener('pointerdown', e => { scrub = { x: e.clientX, y0: scrollY, moved: false, touch: e.pointerType !== 'mouse' }; track.setPointerCapture(e.pointerId); });
+  track.addEventListener('pointermove', e => { if (!scrub) return; const dx = e.clientX - scrub.x;
+    if (!scrub.moved && Math.abs(dx) > (scrub.touch ? 14 : 5)) { scrub.moved = true; tl.classList.add('scrubbing'); }
+    if (scrub.moved) scrollTo({ top: Math.min(maxS, Math.max(0, scrub.y0 + dx / track.clientWidth * maxS)), behavior: 'auto' }); });
+  const endScrub = () => { if (!scrub) return; track.dataset.block = scrub.moved || scrub.touch ? '1' : ''; scrub = null; tl.classList.remove('scrubbing'); };
   track.addEventListener('pointerup', endScrub); track.addEventListener('pointercancel', endScrub);
-  track.addEventListener('click', e => { if (track.dataset.dragged) { delete track.dataset.dragged; e.stopPropagation(); e.preventDefault(); } }, true);
+  // a click on a clip still jumps to its section with a mouse; after a drag, or any touch tap, it is ignored
+  track.addEventListener('click', e => { if (track.dataset.block) { track.dataset.block = ''; e.stopPropagation(); e.preventDefault(); } }, true);
   if (!fine || still) return;
 
   /* cursor follower with labels */
@@ -86,11 +88,4 @@
     el.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
   });
 
-  /* magnetic buttons */
-  document.addEventListener('pointerover', e => { const b = e.target.closest('.pill, .fab'); if (!b || b.dataset.mag) return; b.dataset.mag = 1;
-    let r = null;
-    b.addEventListener('pointerenter', () => { r = b.getBoundingClientRect(); });
-    b.addEventListener('pointermove', ev => { r = r || b.getBoundingClientRect(); b.style.translate = `${((ev.clientX - r.left - r.width / 2) * .12).toFixed(1)}px ${((ev.clientY - r.top - r.height / 2) * .2).toFixed(1)}px`; });
-    b.addEventListener('pointerleave', () => { r = null; b.style.translate = ''; });
-  });
 })();

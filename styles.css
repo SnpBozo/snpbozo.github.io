@@ -720,3 +720,10 @@ footer{padding-bottom:96px}
 .tl.scrubbing .tl-clip{transition:none}
 .tl.scrubbing{scale:1.04}
 @media (max-width:700px){.tl-track{width:52vw;height:24px}.tl{padding:9px 12px}}
+
+/* v2.9 — buttons stay put; they only pop a little on hover and press */
+.pill,.fab{translate:none!important;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),background .2s,color .2s,box-shadow .2s}
+.pill:hover{transform:scale(1.04)}
+.pill:active{transform:scale(.95)}
+.fab:hover{transform:scale(1.08)}
+.fab:active{transform:scale(.92)}
