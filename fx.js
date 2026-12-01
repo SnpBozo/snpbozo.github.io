@@ -46,6 +46,14 @@
   new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   new ResizeObserver(later).observe(document.body);
   remeasure();
+  // scrub: hold the timeline and slide along it; the page follows like a playhead
+  let scrub = null;
+  const seek = x => { const r = track.getBoundingClientRect(), k = Math.min(1, Math.max(0, (x - r.left) / r.width)); scrollTo({ top: k * maxS, behavior: 'auto' }); };
+  track.addEventListener('pointerdown', e => { scrub = { x: e.clientX, moved: false }; track.setPointerCapture(e.pointerId); tl.classList.add('scrubbing'); });
+  track.addEventListener('pointermove', e => { if (!scrub) return; if (Math.abs(e.clientX - scrub.x) > 4) scrub.moved = true; if (scrub.moved) seek(e.clientX); });
+  const endScrub = e => { if (!scrub) return; if (scrub.moved) e.preventDefault(); const m = scrub.moved; scrub = null; tl.classList.remove('scrubbing'); if (m) track.dataset.dragged = '1'; };
+  track.addEventListener('pointerup', endScrub); track.addEventListener('pointercancel', endScrub);
+  track.addEventListener('click', e => { if (track.dataset.dragged) { delete track.dataset.dragged; e.stopPropagation(); e.preventDefault(); } }, true);
   if (!fine || still) return;
 
   /* cursor follower with labels */

@@ -704,3 +704,19 @@ footer{padding-bottom:96px}
 .item.playing .sec-chip{display:none}
 @media (max-width:700px){.sec-mark{width:22px}.sec-mark b{width:24px;height:24px;font-size:10px;border-radius:7px}.sec-chip{font-size:12px;padding:5px 10px}}
 .sec-chip{top:10px;inset-inline-start:46px}
+
+/* v2.8 — wide videos sit two-up in one column at the end of their section, so no gaps next to the tall ones */
+.lstack{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:14px;height:var(--h);scroll-snap-align:start}
+.rail .lstack .item.long{height:calc((var(--h) - 14px)/2);width:calc((var(--h) - 14px)/2*16/9)}
+.rail .lstack.one .item.long{height:var(--h);width:calc(var(--h)*16/9)}
+.noscroll .rail > :not(.big):not(:has(.big)),.noscroll .lstack > :not(.big){visibility:hidden}
+.noscroll .rail > .lstack:has(.big){visibility:visible}
+@media (max-width:700px){
+  .lstack{width:calc(100vw - 36px);justify-content:center;gap:12px}
+  .rail .lstack .item.long,.rail .lstack.one .item.long{width:100%;height:auto;aspect-ratio:16/9}
+}
+/* the bottom timeline can be dragged like a playhead */
+.tl-track{touch-action:none;cursor:ew-resize}
+.tl.scrubbing .tl-clip{transition:none}
+.tl.scrubbing{scale:1.04}
+@media (max-width:700px){.tl-track{width:52vw;height:24px}.tl{padding:9px 12px}}

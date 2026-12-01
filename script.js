@@ -79,20 +79,26 @@
   /* ---------- work: one rail, every section after the other; slide on and it walks into the next section ---------- */
   let all = [], tab = 0, playing = null, railMoved = 0;
   const rail = $('#grid'), rtl = () => document.documentElement.dir === 'rtl';
-  WORK.forEach((c, ci) => c.items.forEach(v => all.push({ ...v, ci })));
+  WORK.forEach((c, ci) => [...c.items.filter(v => v.format !== 'long'), ...c.items.filter(v => v.format === 'long')].forEach(v => all.push({ ...v, ci })));   // shorts first, wide ones last
   const colName = c => lang === 'ar' ? AR.cols[c.id][0] : `${c.title} ${c.italic}`;
   function renderTabs() {
     $('#tabs').innerHTML = WORK.map((c, i) => `<button role="tab" data-tab="${i}" class="${i === tab ? 'on' : ''}">${colName(c)}<small>${String(c.items.length).padStart(2, '0')}</small></button>`).join('');
     $('#workSub').textContent = (lang === 'ar' ? AR : EN).sub(WORK.length);
   }
   function setLine() { const c = WORK[tab]; $('#tabLine').textContent = lang === 'ar' ? AR.cols[c.id][1] : noAI(c.line); }
-  function renderGrid() {
-    playing = null; let last = -1;
-    rail.innerHTML = all.map((v, i) => { const first = v.ci !== last, head = first ? `<div class="sec-mark" data-c="${v.ci}" aria-hidden="true"><i></i><b>${String(v.ci + 1).padStart(2, '0')}</b><i></i></div>` : ''; last = v.ci;
-      return head + `<div class="item ${v.format}" role="button" tabindex="0" data-i="${i}" data-c="${v.ci}" data-cur="play">${first ? `<span class="sec-chip">${colName(WORK[v.ci])}</span>` : ''}
+  const card = (v, i, first) => `<div class="item ${v.format}" role="button" tabindex="0" data-i="${i}" data-c="${v.ci}" data-cur="play">${first ? `<span class="sec-chip">${colName(WORK[v.ci])}</span>` : ''}
       <img src="${thumbOf(v)}" alt="${v.title}" loading="lazy" decoding="async"><span class="fmt" title="${v.format === 'short' ? '9:16' : '16:9'}">${FMT[v.format]}</span><span class="pl">${PLAY}</span>
-      <span class="cap"><h3>${noAI(v.title)}</h3><p>${noAI(v.client || '')}</p></span></div>`; }).join('');
-    setLine(); syncBar();
+      <span class="cap"><h3>${noAI(v.title)}</h3><p>${noAI(v.client || '')}</p></span></div>`;
+  function renderGrid() {
+    playing = null; let html = '';
+    WORK.forEach((c, ci) => {
+      const idx = all.map((v, i) => i).filter(i => all[i].ci === ci), sh = idx.filter(i => all[i].format !== 'long'), lo = idx.filter(i => all[i].format === 'long');
+      html += `<div class="sec-mark" data-c="${ci}" aria-hidden="true"><i></i><b>${String(ci + 1).padStart(2, '0')}</b><i></i></div>`;
+      sh.forEach((i, n) => html += card(all[i], i, n === 0));
+      for (let n = 0; n < lo.length; n += 2) { const pair = lo.slice(n, n + 2);
+        html += `<div class="lstack${pair.length === 1 ? ' one' : ''}" data-c="${ci}">${pair.map((i, m) => card(all[i], i, !sh.length && n === 0 && m === 0)).join('')}</div>`; }
+    });
+    rail.innerHTML = html; setLine(); syncBar();
   }
   // whichever section sits at the reading edge of the rail lights up its tab
   let ticking = false;
