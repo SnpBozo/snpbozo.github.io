@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="loading">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,16 +14,32 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fatimah-900.woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400&family=Mrs+Saint+Delafield&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 
+<!-- INTRO: the numbers count up, then the curtain lifts -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="in-box">
+    <img src="assets/bozo.webp" alt="" class="in-logo" width="141" height="168">
+    <div class="in-nums">
+      <p><b data-to="8">0</b><span data-en="Years">سنين</span></p>
+      <p><b data-to="2000">0</b><span data-en="Videos">فيديو</span></p>
+      <p><b data-to="30">0</b><span data-en="Brands">براند</span></p>
+    </div>
+    <div class="in-bar"><i id="introBar"></i></div>
+    <p class="in-meta"><span>RENDERING · AHMED ESAM</span><em id="introTc">00:00:00:00</em></p>
+  </div>
+</div>
+
 <header class="nav" id="nav">
-  <a href="#top" class="logo" data-cur><img src="assets/bozo.png" alt="Bozo" class="logo-img"><span class="logo-txt"><b data-en="Ahmed Esam">أحمد عصام</b><small>VIDEO EDITOR</small></span></a>
+  <a href="#top" class="logo" data-cur><img src="assets/bozo.webp" alt="Bozo" class="logo-img" width="141" height="168"><span class="logo-txt"><b data-en="Ahmed Esam">أحمد عصام</b><small>VIDEO EDITOR</small></span></a>
   <nav class="nav-links">
-    <a href="#work" data-en="Work">الأعمال</a>
     <a href="#reel" data-en="Showreel">الشوريل</a>
+    <a href="#work" data-en="Work">الأعمال</a>
     <a href="#about" data-en="About">عنّي</a>
     <a href="#clients" data-en="Clients">العملاء</a>
   </nav>
@@ -47,28 +63,33 @@
     </div>
 
     <div class="stage" id="stage">
-      <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec"><b></b>REC <em id="recTc">00:00:00:00</em></span><span class="vf-info">4K · 25 FPS · 9:16</span></div>
+      <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec"><b></b>REC <em id="recTc">00:00:00:00</em></span></div>
       <div class="halo"></div>
+      <img class="d3 d3a" src="assets/3d/headphones.webp" alt="" aria-hidden="true">
+      <img class="d3 d3b" src="assets/3d/bolt.webp" alt="" aria-hidden="true">
       <div class="orbit" id="orbit" data-cur="drag"></div>
-      <img class="me" src="assets/ahmed.webp" alt="Ahmed Esam" fetchpriority="high">
+      <img class="me" src="assets/ahmed.webp" alt="Ahmed Esam" width="900" height="1200" fetchpriority="high">
 
       <aside class="float f-right">
-        <div class="avs" id="avs"></div>
-        <p class="f-lead" data-en="An editor who turns raw footage into ads that stop the scroll and sell.">مونتير بيحوّل اللقطات الخام لإعلانات بتوقّف السكرول وتبيع</p>
+        <div class="fr-top"><div class="avs" id="avs"></div><span class="fr-chip" data-en="30+ brands">+30 براند</span></div>
+        <p class="f-lead" data-en="An editor who turns raw footage into ads that <mark>stop the scroll</mark> and sell.">مونتير بيحوّل اللقطات الخام لإعلانات <mark>بتوقّف السكرول</mark> وتبيع</p>
         <p class="f-meta"><span class="live"></span><span data-en="Cairo, Egypt · Available for new projects">القاهرة، مصر · متاح لمشاريع جديدة</span></p>
-      </aside>
-      <aside class="float f-left">
-        <span class="f-ico"><svg viewBox="0 0 24 24"><path d="M5 9v6M9 6v12M13 3v18M17 7v10M21 10v4"/></svg></span>
-        <p class="f-title" data-en="From raw footage<br>to the finished ad">من الخام<br>للإعلان الكامل</p>
-        <p class="f-sub" data-en="Editing, motion,<br>sound design">مونتاج، موشن،<br>ساوند ديزاين</p>
       </aside>
 
       <div class="badge" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">VIDEO EDITOR • MOTION DESIGNER • SOUND •</textPath></text></svg>
-        <span>✦</span>
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#circ" textLength="292" lengthAdjust="spacing">VIDEO EDITOR ✦ MOTION DESIGNER ✦ SOUND DESIGN ✦</textPath></text></svg>
+        <span class="b-core"><img src="assets/bozo.webp" alt="" width="141" height="168"></span>
       </div>
-      <p class="hint h-left"><b data-en="Drag the ring">اسحب الحلقة</b><span data-en="and spin the work around the photo">ولفّ الأعمال حوالين الصورة</span></p>
-      <p class="hint h-right"><b data-en="Clearer story">قصة أوضح</b><span data-en="stronger ad">إعلان أقوى</span></p>
+    </div>
+  </section>
+
+  <!-- SHOWREEL: right under the photo, plays in its own frame -->
+  <section class="wrap reel-wrap" id="reel">
+    <div class="reel" id="reelBox" role="button" tabindex="0" data-play-reel data-cur="play" aria-label="Play showreel">
+      <img src="assets/reel-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="reel-title">SHOW<br>REEL</span>
+      <span class="reel-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="reel-meta"><span data-en="Watch the showreel">شاهد الشوريل</span><i id="reelLen"></i></span>
     </div>
   </section>
 
@@ -84,12 +105,50 @@
       <span data-en="Ads that <b>sell</b>">إعـــلان <b>يبيع</b></span>
     </h2>
     <p class="lead" data-en="I edit ads, reels and brand films. For me editing is not just cutting clips: it is finding the story, setting the rhythm, and building every detail of picture and sound so the viewer stays to the last second and remembers the brand.">بمنتج إعلانات وريلز وأفلام للبراندات. المونتاج عندي مش مجرد قص لقطات: هو إني ألاقي القصة، وأظبط الإيقاع، وأبني كل تفصيلة في الصورة والصوت عشان المشاهد يكمل لآخر ثانية ويفتكر البراند.</p>
-    <ul class="tools">
-      <li><b>Pr</b><span>Premiere Pro</span></li>
-      <li><b>Ae</b><span>After Effects</span></li>
-      <li><b>9:16</b><span data-en="Reels &amp; shorts">ريلز وشورتس</span></li>
-      <li><b>16:9</b><span data-en="Films &amp; TVC">أفلام وإعلانات</span></li>
-    </ul>
+
+  </section>
+
+  <!-- WORK -->
+  <section class="wrap" id="work">
+    <div class="sec-head">
+      <p class="kick" data-en="Selected work">أعمال مختارة</p>
+      <h2 data-en="Work">الأعمـــال</h2>
+      <p class="sub" id="workSub"></p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <p class="tab-line" id="tabLine"></p>
+    <div class="rail-wrap">
+      <button class="rail-btn prev" data-slide="-1" aria-label="Previous"><svg viewBox="0 0 24 24" class="arr"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="rail" id="grid"></div>
+      <button class="rail-btn next" data-slide="1" aria-label="Next"><svg viewBox="0 0 24 24" class="arr"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="rail-bar" id="railBar"><i></i></div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="wrap tools-wrap">
+    <div class="toolset">
+      <p class="t-lbl" data-en="Editing &amp; design">مونتاج وتصميم</p>
+      <ul class="tools">
+        <li><i class="ti pr">Pr</i><span>Premiere Pro</span></li>
+        <li><i class="ti ae">Ae</i><span>After Effects</span></li>
+        <li><i class="ti ps">Ps</i><span>Photoshop</span></li>
+        <li><i class="ti ai">Ai</i><span>Illustrator</span></li>
+      </ul>
+      <p class="t-lbl" data-en="AI tools">أدوات الـ AI</p>
+      <ul class="tools">
+        <li><i class="ti gpt"><svg viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="1.7"><ellipse cx="12" cy="8" rx="3.4" ry="5.2"/><ellipse cx="12" cy="8" rx="3.4" ry="5.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="8" rx="3.4" ry="5.2" transform="rotate(120 12 12)"/><ellipse cx="12" cy="8" rx="3.4" ry="5.2" transform="rotate(180 12 12)"/><ellipse cx="12" cy="8" rx="3.4" ry="5.2" transform="rotate(240 12 12)"/><ellipse cx="12" cy="8" rx="3.4" ry="5.2" transform="rotate(300 12 12)"/></g></svg></i><span>ChatGPT</span></li>
+        <li><i class="ti cl"><svg viewBox="0 0 24 24"><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"/></g></svg></i><span>Claude</span></li>
+        <li><i class="ti hf"><svg viewBox="0 0 24 24"><path fill="#111" d="M5 4h3.2v6.4h7.6V4H19v16h-3.2v-6.4H8.2V20H5z"/></svg></i><span>Higgsfield</span></li>
+        <li><i class="ti mg"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2c.6 4.8 2.6 7.4 8 8.2v.6c-5.4.8-7.4 3.4-8 8.2h-.6c-.6-4.8-2.6-7.4-8-8.2v-.6c5.4-.8 7.4-3.4 8-8.2z"/><circle cx="19" cy="4.5" r="1.6" fill="#fff"/></svg></i><span>Magnific</span></li>
+      </ul>
+      <p class="t-lbl" data-en="Formats">المقاسات</p>
+      <ul class="tools">
+        <li><i class="ti fm"><svg viewBox="0 0 24 24" class="arr"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i><span data-en="Reels &amp; shorts">ريلز وشورتس</span></li>
+        <li><i class="ti fm"><svg viewBox="0 0 24 24" class="arr"><rect x="2" y="5" width="20" height="12.5" rx="2"/><path d="M8.5 21h7M12 17.5V21"/></svg></i><span data-en="Films &amp; TVC">أفلام وإعلانات</span></li>
+        <li><i class="ti fm"><svg viewBox="0 0 24 24" class="arr"><rect x="3" y="5" width="13" height="15" rx="2"/><path d="M19 7v11M22 9v7"/></svg></i><span data-en="Carousels">كاروسيل</span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- STATS -->
@@ -101,33 +160,26 @@
   <!-- ABOUT (bento) -->
   <section class="wrap bento" id="about">
     <article class="card about">
-      <span class="tag">ABOUT</span>
       <h3 data-en="About me">عنّي</h3>
       <p data-en="Eight years editing branded content across the MENA region: travel series in Oman, product launches in Riyadh, real-estate films in Dubai and Abu Dhabi.">تمن سنين بمنتج محتوى للبراندات في المنطقة: سلاسل سفر في عُمان، إطلاق منتجات في الرياض، وأفلام عقارية في دبي وأبوظبي.</p>
       <p data-en="I care about the first three seconds, the rhythm of the cut, and how the brand feels at the end.">بهتم بأول تلات ثواني، وبإيقاع القطع، وبالإحساس اللي البراند بيسيبه في الآخر.</p>
       <span class="sign">— Ahmed</span>
     </article>
     <article class="card cream cta">
-      <span class="tag">WHATSAPP</span>
       <h3 data-en="Got a project or a brand?">عندك مشروع أو براند؟</h3>
       <p data-en="Send me the idea and I'll reply with how we can make it.">ابعتلي الفكرة وهرد عليك بطريقة تنفيذها</p>
       <a class="pill dark" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="arr"><path d="M7 17 17 7M9 7h8v8"/></svg><span data-en="Message me">راسلني</span></a>
     </article>
     <article class="card mini">
-      <span class="tag">BASED IN</span>
       <h3 data-en="Cairo, Egypt">القاهرة، مصر</h3>
       <p class="chips"><span data-en="Arabic">عربي</span><span>English</span></p>
-    </article>
-    <article class="card mini num">
-      <b>8<i>+</i></b>
-      <span data-en="Years of experience">سنين خبرة</span>
     </article>
     <article class="card skills">
       <h3 data-en="What I do">الخدمات</h3>
       <p class="chips big">
         <span data-en="Ad editing">مونتاج إعلانات</span><span data-en="Reels">ريلز</span><span data-en="Motion graphics">موشن جرافيك</span>
         <span data-en="Animated captions">كابشن متحرك</span><span data-en="Sound design">ساوند ديزاين</span><span data-en="Colour">تلوين</span>
-        <span data-en="Podcasts">بودكاست</span><span data-en="Documentaries">وثائقي</span><span data-en="Event recaps">تغطية إيفنتات</span>
+        <span data-en="Carousels">كاروسيل</span><span data-en="AI visuals">صور وفيديو AI</span><span data-en="Podcasts">بودكاست</span><span data-en="Documentaries">وثائقي</span><span data-en="Event recaps">تغطية إيفنتات</span>
       </p>
     </article>
     <article class="card exp">
@@ -142,46 +194,36 @@
     </article>
   </section>
 
-  <!-- SHOWREEL -->
-  <section class="wrap" id="reel">
-    <button class="reel" data-play-reel data-cur="play" aria-label="Play showreel">
-      <img src="assets/reel-poster.webp" alt="" loading="lazy">
-      <span class="reel-title">SHOW<br>REEL</span>
-      <span class="reel-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      <span class="reel-meta"><span data-en="Watch the showreel">شاهد الشوريل</span><i id="reelLen"></i></span>
-    </button>
-  </section>
-
-  <!-- WORK -->
-  <section class="wrap" id="work">
-    <div class="sec-head">
-      <p class="kick">SELECTED WORK</p>
-      <h2 data-en="Work">الأعمـــال</h2>
-      <p class="sub" id="workSub"></p>
-    </div>
-    <div class="tabs" id="tabs" role="tablist"></div>
-    <p class="tab-line" id="tabLine"></p>
-    <div class="grid" id="grid"></div>
-  </section>
-
   <!-- CLIENTS -->
   <section class="wrap" id="clients">
     <div class="sec-head">
-      <p class="kick">CLIENTS</p>
+      <p class="kick" data-en="Clients">العملاء</p>
       <h2 data-en="Brands I worked with">براندات اشتغلت معاها</h2>
     </div>
     <div class="logos" id="logos"></div>
     <ul class="brands" id="brands"></ul>
   </section>
 
-  <!-- CONTACT -->
+  <!-- CONTACT: one tile per channel -->
   <section class="wrap contact" id="contact">
-    <p class="kick">CONTACT</p>
+    <p class="kick" data-en="Contact">تواصل</p>
     <h2 class="huge" data-en="Let's work <b>together</b>">خلّينا نشتغل <b>ســـوا</b></h2>
-    <div class="rows">
-      <a class="row" data-wa target="_blank" rel="noopener"><span class="r-k">WhatsApp</span><span class="r-v" id="waNum" dir="ltr"></span><span class="pill light sm" data-en="Message">راسلني</span></a>
-      <a class="row" id="ig" target="_blank" rel="noopener"><span class="r-k">Instagram</span><span class="r-v" id="igName" dir="ltr"></span><span class="pill dark sm" data-en="Open">افتح</span></a>
-      <a class="row" id="drive" target="_blank" rel="noopener"><span class="r-k" data-en="Full portfolio">البورتفوليو الكامل</span><span class="r-v" dir="ltr">Google Drive</span><span class="pill dark sm" data-en="Open">افتح</span></a>
+    <div class="tiles">
+      <a class="tile t-wa" data-wa target="_blank" rel="noopener">
+        <span class="t-ico"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="#fff" d="M8.6 7.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.5.9 1.3 1.7 2.3 2.3.3.2.4.1.6 0l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.4.8-2.6.5-1.5-.4-3.2-1.5-4.5-3-1.1-1.3-1.7-2.6-1.7-3.6 0-.8.3-1.3.6-1.9z"/></svg></span>
+        <b>WhatsApp</b><small data-en="Fastest way to reach me">أسرع طريقة توصلّي</small>
+        <span class="wa-btn"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/></svg><span id="waNum" dir="ltr"></span></span>
+      </a>
+      <a class="tile t-ig" id="ig" target="_blank" rel="noopener">
+        <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></span>
+        <b>Instagram</b><small data-en="Behind the scenes &amp; new work">ورا الكواليس وأحدث الشغل</small>
+        <span class="t-go"><span id="igName" dir="ltr"></span><svg viewBox="0 0 24 24" class="arr"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="tile t-gd" id="drive" target="_blank" rel="noopener">
+        <span class="t-ico"><svg viewBox="0 0 24 24"><path fill="#0F9D58" d="M8 3l3.7 6.3-6.2 10.2L2 13.5z"/><path fill="#FBBC04" d="M8 3h8l6 10.5h-7.4z"/><path fill="#4285F4" d="M5.5 19.5l3.5-6h13l-3.5 6z"/></svg></span>
+        <b>Google Drive</b><small data-en="The full portfolio">البورتفوليو الكامل</small>
+        <span class="t-go"><span data-en="Open">افتح</span><svg viewBox="0 0 24 24" class="arr"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
     </div>
     <footer><span>© <span id="yr"></span> Ahmed Esam</span><span>Video Editor · Motion Designer</span></footer>
   </section>
@@ -192,13 +234,8 @@
 <div class="tl" id="tl" aria-hidden="true"><span class="tc" id="tc">00:00:00:00</span><div class="tl-track" id="tlTrack"><span class="tl-head" id="tlHead"></span></div></div>
 <div class="cur" id="cur" aria-hidden="true"><span id="curTxt"></span></div>
 
-<div class="modal" id="modal" hidden>
-  <button class="modal-x" id="modalX" aria-label="Close">×</button>
-  <div class="modal-box" id="modalBox"></div>
-</div>
-
-<script src="data.js?v=3"></script>
-<script src="script.js?v=2" defer></script>
-<script src="fx.js?v=3" defer></script>
+<script src="data.js?v=9"></script>
+<script src="script.js?v=9" defer></script>
+<script src="fx.js?v=7" defer></script>
 </body>
 </html>
