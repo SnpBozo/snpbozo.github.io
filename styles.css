@@ -727,3 +727,7 @@ footer{padding-bottom:96px}
 .pill:active{transform:scale(.95)}
 .fab:hover{transform:scale(1.08)}
 .fab:active{transform:scale(.92)}
+
+/* v2.10 — current roles get a small live dot */
+.exp li.now .yr{display:inline-flex;align-items:center;gap:7px;color:var(--or)}
+.exp li.now .yr::before{content:"";width:7px;height:7px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 3px rgba(61,220,132,.18)}
