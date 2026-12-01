@@ -88,8 +88,8 @@
   function setLine() { const c = WORK[tab]; $('#tabLine').textContent = lang === 'ar' ? AR.cols[c.id][1] : noAI(c.line); }
   function renderGrid() {
     playing = null; let last = -1;
-    rail.innerHTML = all.map((v, i) => { const head = v.ci !== last ? `<div class="sec-mark" data-c="${v.ci}"><b>${String(v.ci + 1).padStart(2, '0')}</b><span>${colName(WORK[v.ci])}</span></div>` : ''; last = v.ci;
-      return head + `<div class="item ${v.format}" role="button" tabindex="0" data-i="${i}" data-c="${v.ci}" data-cur="play">
+    rail.innerHTML = all.map((v, i) => { const first = v.ci !== last, head = first ? `<div class="sec-mark" data-c="${v.ci}" aria-hidden="true"><i></i><b>${String(v.ci + 1).padStart(2, '0')}</b><i></i></div>` : ''; last = v.ci;
+      return head + `<div class="item ${v.format}" role="button" tabindex="0" data-i="${i}" data-c="${v.ci}" data-cur="play">${first ? `<span class="sec-chip">${colName(WORK[v.ci])}</span>` : ''}
       <img src="${thumbOf(v)}" alt="${v.title}" loading="lazy" decoding="async"><span class="fmt" title="${v.format === 'short' ? '9:16' : '16:9'}">${FMT[v.format]}</span><span class="pl">${PLAY}</span>
       <span class="cap"><h3>${noAI(v.title)}</h3><p>${noAI(v.client || '')}</p></span></div>`; }).join('');
     setLine(); syncBar();

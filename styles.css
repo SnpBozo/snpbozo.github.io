@@ -694,3 +694,13 @@ footer{padding-bottom:96px}
 .noscroll #work{position:relative;z-index:96}
 .noscroll .rail .item:not(.big){visibility:hidden}
 .noscroll #work > :not(.rail-wrap),.noscroll .rail > :not(.big),.noscroll .rail-btn{visibility:hidden}
+
+/* v2.7 — section change inside the rail: a slim line with a small numbered square, the name sits on the first video */
+.sec-mark{width:30px;padding:0;border:0;background:none;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;scroll-snap-align:none}
+.sec-mark i{flex:1;width:1px;background:linear-gradient(180deg,transparent,rgba(255,122,26,.55),transparent)}
+.sec-mark b{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--or);color:#111;font-family:Alexandria,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em}
+.sec-chip{position:absolute;z-index:2;top:12px;inset-inline-start:12px;padding:6px 12px;border-radius:999px;background:rgba(10,10,14,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,122,26,.55);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
+.item .fmt{z-index:2}
+.item.playing .sec-chip{display:none}
+@media (max-width:700px){.sec-mark{width:22px}.sec-mark b{width:24px;height:24px;font-size:10px;border-radius:7px}.sec-chip{font-size:12px;padding:5px 10px}}
+.sec-chip{top:10px;inset-inline-start:46px}
