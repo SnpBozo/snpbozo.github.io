@@ -7,7 +7,7 @@
   const FMT = { short: '<svg viewBox="0 0 24 24" class="arr"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>',
                 long: '<svg viewBox="0 0 24 24" class="arr"><rect x="2" y="6" width="20" height="12" rx="2"/></svg>' };
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let lang = 'ar';
+  let lang = 'en';
 
   /* ---------- intro: the numbers count, a render bar fills, the curtain lifts ---------- */
   const intro = $('#intro');
@@ -147,7 +147,7 @@
     $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
     document.title = l === 'ar' ? 'أحمد عصام — Video Editor' : 'Ahmed Esam — Video Editor';
     renderTabs(); renderGrid(); renderStats(); renderBrands(); count();
-    try { localStorage.setItem('lang', l); } catch (e) {}
+    try { localStorage.setItem('lang2', l); } catch (e) {}
   }
   $$('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
 
@@ -199,6 +199,6 @@
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { counted = true; count(); o.disconnect(); } }), { threshold: .4 }).observe($('#stats'));
 
   new IntersectionObserver(es => es.forEach(e => $('.fab').classList.toggle('off', e.isIntersecting)), { threshold: .25 }).observe($('#contact'));   // the contact tiles have their own buttons
-  let saved = 'ar'; try { saved = localStorage.getItem('lang') || 'ar'; } catch (e) {}
+  let saved = 'en'; try { saved = localStorage.getItem('lang2') || 'en'; } catch (e) {}   // English by default; 'lang2' so old Arabic saves from testing don't stick
   setLang(saved);
 })();

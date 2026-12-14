@@ -9,8 +9,12 @@
   h1.innerHTML = [...h1.textContent.replace('.', '')].map((c, i) => `<span class="ch" style="--i:${i}">${c}</span>`).join('') + `<i class="ch" style="--i:9">.</i>`;
 
   /* marquee words */
-  const words = ['إعـــلانات', 'REELS', 'كاروسيل', 'كابشن', 'MOTION', 'ساوند ديزاين', 'COLOR', 'موشن جرافيك', 'STORY', 'مونتاج'];
-  $('#mq').innerHTML = [...words, ...words, ...words, ...words].map(w => `<span>${w}</span>`).join('');
+  // a film strip: one word per frame, in the page's language, with a small frame number like a real edge code
+  const MQ = { en: ['Ads', 'Reels', 'Motion', 'Captions', 'Sound design', 'Color', 'Carousels', 'Storytelling', 'Editing'],
+               ar: ['إعلانات', 'ريلز', 'موشن جرافيك', 'كابشن', 'ساوند ديزاين', 'تلوين', 'كاروسيل', 'قصة', 'مونتاج'] };
+  const mqBuild = () => { const w = MQ[document.documentElement.lang === 'ar' ? 'ar' : 'en'];
+    $('#mq').innerHTML = [0, 1, 2, 3].map(() => w.map((t, i) => `<span><i>${String(i + 1).padStart(2, '0')}</i>${t}</span>`).join('')).join(''); };
+  mqBuild(); new MutationObserver(mqBuild).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   /* viewfinder timecode keeps running */
   const rec = $('#recTc'), t0 = performance.now();
