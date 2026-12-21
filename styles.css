@@ -813,3 +813,6 @@ footer{padding-bottom:96px}
 #clients{overflow-x:clip}
 #logos .lg-track img[src*="ejr"]{max-height:70px}
 @media (max-width:700px){#logos .lg-track img[src*="ejr"]{max-height:52px}}
+
+/* logos keep moving on hover */
+#logos:hover .lg-track{animation-play-state:running}

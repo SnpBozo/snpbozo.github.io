@@ -151,7 +151,7 @@
     lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     $$('[data-en]').forEach(el => el.innerHTML = l === 'ar' ? el.dataset.ar : el.dataset.en);
     $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
-    document.title = l === 'ar' ? 'أحمد عصام — Video Editor' : 'Ahmed Esam — Video Editor';
+    document.title = l === 'ar' ? 'أحمد عصام — مونتير وموشن ديزاينر | Ahmed Esam' : 'Ahmed Esam — Video Editor & Motion Designer | أحمد عصام مونتير';
     renderTabs(); renderGrid(); renderStats(); renderBrands(); count();
     try { localStorage.setItem('lang2', l); } catch (e) {}
   }
