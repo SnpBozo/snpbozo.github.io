@@ -13,13 +13,13 @@
   const intro = $('#intro');
   const endIntro = () => { if (!intro || intro.classList.contains('done')) return; intro.classList.add('done'); document.documentElement.classList.remove('loading'); setTimeout(() => intro.remove(), 1000); };
   if (intro) {
-    const nums = $$('#intro [data-to]'), bar = $('#introBar'), itc = $('#introTc'), D = still ? 1 : 1500, t0 = performance.now();
+    const nums = $$('#intro [data-to]'), bar = $('#introBar'), itc = $('#introTc'), D = still ? 1 : 900, t0 = performance.now();
     const step = t => {
       const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
       nums.forEach(n => n.textContent = Math.round(+n.dataset.to * e).toLocaleString('en'));
       bar.style.transform = `scaleX(${e.toFixed(3)})`; const f = Math.round(e * 48);
       itc.textContent = `00:00:${String(Math.floor(f / 25)).padStart(2, '0')}:${String(f % 25).padStart(2, '0')}`;
-      if (k < 1) requestAnimationFrame(step); else setTimeout(endIntro, 380);
+      if (k < 1) requestAnimationFrame(step); else setTimeout(endIntro, 200);
     };
     requestAnimationFrame(step); intro.addEventListener('click', endIntro); setTimeout(endIntro, D + 1200);   // also ends if the tab was in the background
   } else document.documentElement.classList.remove('loading');
@@ -133,7 +133,13 @@
     $('#stats').innerHTML = SITE.stats.map(([n, l], i) => `<div><dt data-n="${n}">${n.replace('+', '<b>+</b>')}</dt><dd>${lang === 'ar' ? AR.stats[i] : l}</dd></div>`).join('');
   }
   function renderBrands() { $('#brands').innerHTML = SITE.brands.map(b => `<li>${b}</li>`).join('') + `<li>${(lang === 'ar' ? AR : EN).more}</li>`; }
-  $('#logos').innerHTML = SITE.clients.map(c => `<div>${c.logo ? `<img src="${c.logo}" alt="${c.name}" title="${c.name}" loading="lazy" decoding="async">` : `<span class="wordmark">${c.name}</span>`}</div>`).join('');
+  // logos: two endless strips moving in opposite directions (each strip's items are repeated so the loop has no seam)
+  (() => {
+    const tile = c => `<div>${c.logo ? `<img src="${c.logo}" alt="${c.name}" title="${c.name}" decoding="async">` : `<span class="wordmark">${c.name}</span>`}</div>`;
+    const half = Math.ceil(SITE.clients.length / 2), rows = [SITE.clients.slice(0, half), SITE.clients.slice(half)];
+    $('#logos').innerHTML = rows.map((r, i) => `<div class="lg-row${i ? ' rev' : ''}"><div class="lg-track">${r.map(tile).join('').repeat(2)}</div></div>`).join('');
+    $$('#logos .lg-track').forEach((t, i) => t.querySelectorAll(':scope > div').forEach((d, k) => { if (k >= rows[i].length) d.setAttribute('aria-hidden', 'true'); }));
+  })();
   $$('[data-wa]').forEach(a => a.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('إعلان')}`);
   $('#waNum').textContent = '+' + SITE.whatsapp.replace(/^(\d{2})(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3 $4');
   $('#ig').href = `https://instagram.com/${SITE.instagram}`; $('#igName').textContent = '@' + SITE.instagram;

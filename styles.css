@@ -761,3 +761,55 @@ footer{padding-bottom:96px}
 .mq-track span::before{top:4px}.mq-track span::after{bottom:4px}
 .mq-track span i{top:10px;inset-inline-start:7px;font-size:6.5px}
 @media (max-width:700px){.mq-track span{padding:13px 16px;font-size:14px}.mq-track span::before{top:4px}.mq-track span::after{bottom:4px}.mq-track span i{top:9px;font-size:6px}}
+
+/* ===== v2.7: review fixes ===== */
+.sig{font-size:clamp(80px,12vw,200px)}
+.hero .role span{font-size:clamp(15px,1.5vw,21px)}
+/* the tab strip scrolls: fade its ends so more tabs read as "more" */
+.tabs{-webkit-mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.hero h1{font-size:clamp(56px,10.4vw,168px)}
+@media (max-width:700px){.hero h1{font-size:clamp(42px,13vw,84px);margin-top:6px}}
+/* 15 logos: 5 per row on desktop, 3 per row on mobile, so every row is full */
+@media (min-width:701px){.logos{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1000px;margin-inline:auto}}
+/* 21 logos: 7 per row on desktop (3 rows), 3 per row on mobile (7 rows) */
+@media (min-width:701px){.logos{grid-template-columns:repeat(7,minmax(0,1fr));max-width:none}}
+.logos img[src*="tetra"]{max-height:62px}
+.logos img[src*="elevate"]{max-height:56px;max-width:92%}
+@media (max-width:700px){.logos img[src*="tetra"]{max-height:44px}.logos img[src*="elevate"]{max-height:40px}}
+/* 25 logos: 5 per row on desktop (5 full rows); on mobile 3 per row with the last one centred */
+@media (min-width:701px){.logos{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1000px;margin-inline:auto}}
+@media (max-width:700px){.logos div:last-child:nth-child(3n+1){grid-column:2}}
+.logos img[src*="itqan"]{max-height:60px}
+@media (max-width:700px){.logos img[src*="itqan"]{max-height:44px}}
+
+/* ===== v3.1: client logos as two endless strips ===== */
+#logos.logos{display:flex;flex-direction:column;gap:14px;max-width:none;margin-inline:0;grid-template-columns:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.lg-row{overflow:hidden;direction:ltr}
+.lg-track{display:flex;gap:14px;width:max-content;animation:lgmove 60s linear infinite}
+.lg-row.rev .lg-track{animation-direction:reverse;animation-duration:66s}
+#logos .lg-track > div{flex:none;width:200px;height:100px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;padding:16px 20px;transition:border-color .3s,transform .35s cubic-bezier(.2,.9,.2,1.4)}
+#logos .lg-track > div:hover{border-color:var(--or);transform:translateY(-3px)}
+#logos .lg-track img{max-height:52px;max-width:100%;object-fit:contain;filter:brightness(0) invert(1);opacity:.86}
+#logos .lg-track img[src*="dawlia"],#logos .lg-track img[src*="/9.png"]{max-height:68px}
+#logos .lg-track img[src*="tetra"],#logos .lg-track img[src*="itqan"]{max-height:64px}
+#logos .lg-track img[src*="elevate"]{max-height:56px}
+#logos:hover .lg-track{animation-play-state:paused}
+@keyframes lgmove{to{transform:translateX(calc(-50% - 7px))}}
+@media (max-width:700px){#logos.logos{gap:10px}.lg-track{gap:10px;animation-duration:42s}.lg-row.rev .lg-track{animation-duration:46s}
+  #logos .lg-track > div{width:136px;height:72px;padding:10px 12px;border-radius:14px}#logos .lg-track img{max-height:38px}
+  #logos .lg-track img[src*="dawlia"],#logos .lg-track img[src*="/9.png"],#logos .lg-track img[src*="tetra"],#logos .lg-track img[src*="itqan"]{max-height:48px}#logos .lg-track img[src*="elevate"]{max-height:40px}
+  @keyframes lgmove{to{transform:translateX(calc(-50% - 5px))}}}
+@media (prefers-reduced-motion:reduce){.lg-track{animation:none}.lg-row{overflow-x:auto}}
+#logos .lg-row,#logos .lg-track{height:auto;background:none;border:0;padding:0;border-radius:0;place-items:initial;transform:none;transition:none;grid-column:auto;min-width:0}
+#logos .lg-row{display:block;overflow:hidden}
+#logos .lg-track{display:flex;overflow:visible;transform:none}
+#logos .lg-track{animation:lgmove 60s linear infinite}
+#logos .lg-row.rev .lg-track{animation:lgmove 66s linear infinite reverse}
+@media (max-width:700px){#logos .lg-track{animation-duration:42s}#logos .lg-row.rev .lg-track{animation-duration:46s}}
+#logos:hover .lg-track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#logos .lg-track{animation:none}}
+#logos.logos{width:100vw;margin-inline:calc(50% - 50vw);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#clients{overflow-x:clip}
+#logos .lg-track img[src*="ejr"]{max-height:70px}
+@media (max-width:700px){#logos .lg-track img[src*="ejr"]{max-height:52px}}

@@ -6,7 +6,7 @@
 
   /* title letters react one by one */
   const h1 = $('.hero h1'); const dot = h1.querySelector('i');
-  h1.innerHTML = [...h1.textContent.replace('.', '')].map((c, i) => `<span class="ch" style="--i:${i}">${c}</span>`).join('') + `<i class="ch" style="--i:9">.</i>`;
+  h1.innerHTML = [...h1.textContent.replace('.', '')].map((c, i) => `<span class="ch" style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('') + `<i class="ch" style="--i:11">.</i>`;
 
   /* marquee words */
   // a film strip: one word per frame, in the page's language, with a small frame number like a real edge code
@@ -25,8 +25,8 @@
 
   /* editor timeline: one clip per section, playhead = scroll */
   // each clip gets its own label colour, like a real Premiere timeline
-  const secs = [['#top', 'Intro', 'البداية', '#A990DD'], ['#reel', 'Showreel', 'الشوريل', '#F5A623'], ['#philosophy', 'Approach', 'فلسفتي', '#1DBE9C'], ['#work', 'Work', 'الأعمال', '#F76FA0'],
-                ['#about', 'About', 'عنّي', '#6F8BE6'], ['#clients', 'Clients', 'العملاء', '#1BA7CF'], ['#contact', 'Contact', 'تواصل', '#8EA33B']];
+  const secs = [['#top', 'Intro', 'البداية', '#A990DD'], ['#reel', 'Showreel', 'الشوريل', '#F5A623'], ['#clients', 'Clients', 'العملاء', '#1BA7CF'], ['#work', 'Work', 'الأعمال', '#F76FA0'],
+                ['#philosophy', 'How I work', 'فلسفتي', '#1DBE9C'], ['#about', 'About', 'عنّي', '#6F8BE6'], ['#contact', 'Contact', 'تواصل', '#8EA33B']];
   const track = $('#tlTrack'), head = $('#tlHead'), tc = $('#tc'), tl = $('#tl');
   const clips = secs.map(([id, en, ar, col]) => { const b = document.createElement('button'); b.className = 'tl-clip'; b.dataset.en = en; b.dataset.ar = ar; b.style.setProperty('--c', col); b.innerHTML = '<span></span>'; b.onclick = () => $(id).scrollIntoView({ behavior: 'smooth' }); track.insertBefore(b, head); return b; });
   function measure() {

@@ -17,20 +17,25 @@ const SITE = {
   whatsapp: '201140240037',
   instagram: 'snpbozo',
   drive: 'https://drive.google.com/drive/folders/1HiQttK8LDnPqjREZnyfIpCqy6YBIgS_o',
-  stats: [['8+', 'Years editing'], ['2,000+', 'Videos delivered'], ['30+', 'Brands & clients'], ['12', 'Industries']],
+  stats: [['8+', 'Years editing'], ['2,000+', 'Videos delivered'], ['30+', 'Brands & clients'], ['11', 'Industries']],
   // every brand worked with (the logo grid shows the ones we have logos for; this list shows them all)
-  brands: ['Tetra · Rooh', 'CarPlex', 'Stone Lift', 'Dawlia Lift', 'Ritello', 'Moon Tissues', 'Bazaar Sohar', 'Thuriya', 'Alvia', 'Riviera Salalah',
+  brands: ['Tetra · Rooh', 'CarPlex', 'Stone Lift', 'Dawlia Lift', 'Intrade', 'Ritello', 'Moon Tissues', 'Bazaar Sohar', 'Thuriya', 'Alvia', 'Riviera Salalah',
            'Hay Majd', 'Malaz', 'Al Rasiyat', 'Al Mukhatat Real Estate', 'Blumeria', 'OnPlan', 'Bonyan', 'Al Itqan', 'Usool', 'Tathmeer',
-           'Al Noor', 'Live Oman', 'Asaar Real Estate', 'DHM Oman', 'My Space', 'Chinese Cars Me', 'PUBG Mobile MENA', 'Elevate Talks',
-           '4D Medical Clinics', 'Amir Design', 'Dmart', 'Khatti', "Bella's Café", 'Al Batinah Expo', 'Yas Point', 'House of Shazay', 'GEF', 'Samko', 'Creative Soul'],
+           'Al Noor', 'Live Oman', 'Asaar Real Estate', 'Dahm', 'My Space', 'Chinese Cars Me', 'PUBG Mobile MENA', 'Elevate Talks',
+           '4D Medical Clinics', 'Amir Design', 'Dmart', 'Khatti', "Bella's Café", 'Al Batinah Expo', 'Yas Point', 'House of Shazay', 'GEF', 'Samko', 'Creative Soul', 'Ejr Real Estate', 'Ishraqat Al Jazeera', 'Hay Izz'],
   clients: [
     { logo: 'clint-logos/carplex.png', name: 'CarPlex' }, { logo: 'clint-logos/stonelift.png', name: 'Stone Lift' },
-    { logo: 'clint-logos/dawlia.png', name: 'Dawlia Lift' }, { logo: '', name: 'Ritello' },   // Ritello: no logo file yet, its name shows instead
+    { logo: 'clint-logos/dawlia.png', name: 'Dawlia Lift' }, { logo: 'clint-logos/intrade.png', name: 'Intrade' }, { logo: '', name: 'Ritello' },   // Ritello: no logo file yet, its name shows instead
     { logo: 'clint-logos/1.png', name: 'Blumeria' }, { logo: 'clint-logos/2.png', name: 'Thuriya' },
     { logo: 'clint-logos/3.png', name: 'Bazaar Sohar' }, { logo: 'clint-logos/4.png', name: 'Hay Majd' },
     { logo: 'clint-logos/5.png', name: 'Malaz' }, { logo: 'clint-logos/6.png', name: 'Alvia' },
     { logo: 'clint-logos/7.png', name: 'Al Mukhatat Real Estate' }, { logo: 'clint-logos/8.png', name: 'Riviera Salalah' },
     { logo: 'clint-logos/9.png', name: 'Al Rasiyat' }, { logo: 'clint-logos/creative-soul.svg', name: 'Creative Soul' },
+    { logo: 'clint-logos/moon.png', name: 'Moon Tissues' }, { logo: 'clint-logos/onplan.svg', name: 'OnPlan' },
+    { logo: 'clint-logos/tetra.png', name: 'Tetra · Rooh' }, { logo: 'clint-logos/elevate.png', name: 'Elevate Talks' },
+    { logo: 'clint-logos/4d.png', name: '4D Medical Clinics' }, { logo: 'clint-logos/usool.svg', name: 'Usool' },
+    { logo: 'clint-logos/dahm.png', name: 'Dahm' }, { logo: 'clint-logos/nour.png', name: 'Al Noor' },
+    { logo: 'clint-logos/itqan.png', name: 'Al Itqan' }, { logo: 'clint-logos/tathmeer.png', name: 'Tathmeer' }, { logo: 'clint-logos/ejr.png', name: 'Ejr Real Estate' },
   ],
 };
 
